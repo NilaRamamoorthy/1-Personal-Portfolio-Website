@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ object.title }}{% endblock %}
+
+{% block content %}
+<div class="card mb-3">
+    <img src="{{ object.image.url }}" class="card-img-top" style="height:400px; object-fit:cover;">
+    <div class="card-body">
+        <h3 class="card-title">{{ object.title }}</h3>
+        <p class="card-text">{{ object.description }}</p>
+        {% if object.link %}
+            <a href="{{ object.link }}" target="_blank" class="btn btn-primary">Visit Link</a>
+        {% endif %}
+    </div>
+</div>
+
+<a href="{% url 'portfolio:project_update' object.pk %}" class="btn btn-warning">Edit</a>
+<a href="{% url 'portfolio:project_delete' object.pk %}" class="btn btn-danger">Delete</a>
+<a href="{% url 'portfolio:project_list' %}" class="btn btn-secondary">Back to Projects</a>
+{% endblock %}

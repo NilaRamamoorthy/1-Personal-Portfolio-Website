@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{% if object %}Edit Project{% else %}New Project{% endif %}{% endblock %}
+
+{% block content %}
+<h2>{% if object %}Edit Project{% else %}Add New Project{% endif %}</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-success" type="submit">{% if object %}Update{% else %}Create{% endif %}</button>
+</form>
+
+<a href="{% url 'portfolio:project_list' %}" class="btn btn-secondary mt-2">Back to Projects</a>
+{% endblock %}
